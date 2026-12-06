@@ -16,7 +16,7 @@ jobs:
       matrix:
         compiler: [g++, clang++]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install clang
         if: matrix.compiler == 'clang++'
         run: sudo apt-get update && sudo apt-get install -y clang
@@ -29,14 +29,14 @@ jobs:
   sanitizers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: AddressSanitizer + UndefinedBehaviorSanitizer
         run: make asan
 
   thread-sanitizer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # This job exists because it caught a real one: the seqlock's payload was
       # a plain struct, which is a data race under the C++ memory model even
       # though the version-counter protocol makes it safe on x86 in practice.
@@ -46,7 +46,7 @@ jobs:
   benchmark:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Proves the harness still runs. CI numbers are noisy on a shared runner
       # and are NOT the numbers in the README, which come from a stated
       # machine. The small workload also keeps the job inside the runner's
@@ -62,7 +62,7 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # src/wasm_main.cpp is compiled by no other job, so a break in it used to
       # ship silently: the committed .wasm would simply stay stale and the page
       # would keep serving the previous build. This compiles it for real.
