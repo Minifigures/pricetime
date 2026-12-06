@@ -82,7 +82,7 @@ jobs:
       # output is not reproducible across toolchain versions or build paths,
       # so it would go red for reasons that have nothing to do with the code.
       # This job's job is to prove src/wasm_main.cpp still compiles.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24.22.1'
           cache: npm
