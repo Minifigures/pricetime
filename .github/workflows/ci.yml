@@ -66,7 +66,7 @@ jobs:
       # src/wasm_main.cpp is compiled by no other job, so a break in it used to
       # ship silently: the committed .wasm would simply stay stale and the page
       # would keep serving the previous build. This compiles it for real.
-      - uses: mymindstorm/setup-emsdk@v14
+      - uses: mymindstorm/setup-emsdk@v16
         with:
           version: 6.0.7
           actions-cache-folder: emsdk-cache
